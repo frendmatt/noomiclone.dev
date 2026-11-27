@@ -385,6 +385,7 @@ opera.com, pub9166643429696, RESELLER, 55a0c5fd61378de3
 outbrain.com, 00da04a8a0fc0b2ff14e5f3b6780f5a9d8, RESELLER
 pangleglobal.com, 55191, RESELLER
 pangleglobal.com, 82832, RESELLER, 7998eac5087f6110
+playdigo.com, 1965, RESELLER
 playdigo.com, 1986, RESELLER, 92011346d63d3c30
 playdigo.com, 1988, RESELLER, 92011346d63d3c30
 playdigo.com, 2041, RESELLER, 92011346d63d3c30
