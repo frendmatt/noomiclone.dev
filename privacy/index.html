@@ -93,10 +93,17 @@
     and our server code asks Google Play or the App Store whether the purchase is genuine, makes sure
     the same order is not used twice, and later takes back the NoomiCoins from an order that was
     refunded. If you aren’t signed in, this check runs through a separate anonymous Unity session that
-    is not linked to you. We keep a record of each order checked this way: the store, the product,
+    is not linked to you (on a device that sends gameplay statistics for an ad test, Unity Analytics
+    receives its player ID with them; see Section 2(m)). We keep a record of each order checked this way: the store, the product,
     the store’s order number, the dates of the purchase and of any refund, and the player ID that
     sent it. It contains no payment details. The check also includes the app check described in
     Section 2(h).
+  </p>
+  <p>
+    Unity’s in-app purchasing service also sends Unity technical details of each purchase you start: the
+    product, its price, the store’s order number, and whether the purchase went through, failed, or was
+    cancelled, with details of your device (such as its model, operating system, language, and storage)
+    and Unity’s IDs for the app installation and the player, and your device’s identifier for our apps.
   </p>
 
   <h3>c) Information stored on your device</h3>
@@ -212,7 +219,8 @@
         Copies that other players have already downloaded stay on their devices.</li>
     <li><strong>Getting a map by code</strong> — If you aren’t signed in, the Game reads the map
         through a separate anonymous Unity session, which has its own random player ID and is not linked
-        to you, your progress, or an email address. Maps you download are stored on your device.</li>
+        to you, your progress, or an email address (on a device that sends gameplay statistics for an ad
+        test, Unity Analytics receives that player ID with them; see Section 2(m)). Maps you download are stored on your device.</li>
     <li><strong>Keeping shared maps friendly</strong> — Before your first share, the Game shows the
         sharing rules and asks you to agree to them. It checks map names with a word filter on your
         device, and reads a list of removed map codes from Unity Cloud Save without sending anything
@@ -377,6 +385,52 @@
         name reports. The rooms themselves, and what is sent in them, are not stored by us.</li>
   </ul>
 
+  <h3>m) Testing ad settings</h3>
+  <p>
+    From version 2.6.0, on phones and tablets, so that we can find the ad settings that suit players best
+    (such as how long you play before the first ad and the time between ads), the Game downloads its
+    current ad settings from Unity Remote Config, and some players get slightly different settings from
+    others. To compare them, the Game makes a random ID on your device. We don’t link it to your name or
+    advertising identifier, or to your game account except as described under “Gameplay statistics”
+    below. Unity LevelPlay receives it alongside the advertising identifier it already collects where that
+    is permitted (Section 2(a)), and the ad revenue reports we download from LevelPlay contain both.
+  </p>
+  <ul>
+    <li><strong>What is shared</strong> — the random ID, and the name of the group of settings you got,
+        go to our ad mediation provider, Unity LevelPlay, so that we can measure how each group of
+        settings affects ad revenue and how much the Game is played.</li>
+    <li><strong>Gameplay statistics</strong> — a random share of the players who get a test group of
+        settings also send gameplay statistics to Unity Analytics under the same random ID, so that we can
+        measure how long each group plays: when and for how long you play, which kind of map you play, how
+        many ads you see, your test group, the day you installed the Game, whether you own Remove Ads and
+        whether you’re signed in, purchases you make or start in the Game (including cancelled or failed
+        ones, with the store’s receipt), and details of your device (such as its model, operating system,
+        language, screen, memory, battery level, and volume). With them, Unity also receives your device’s
+        identifier for our apps (on iPhone, the identifier for vendor; on Android, an identifier derived
+        from the device that stays the same if you reinstall), a Unity installation ID, your approximate
+        country (from your IP address), and the player ID of the Unity session the Game has open at that
+        moment: your game account’s if you’re signed in, otherwise the separate anonymous session the
+        Game opens for some features (Sections 2(b) and 2(g)) while it is open. On those players’
+        devices, a purchase you make or start in the Game also reaches Unity’s in-app purchasing service
+        with the same random ID. Unity stores these statistics in the EU and keeps the raw statistics for
+        up to 13 months; totals calculated from them stay in Unity’s dashboards until they are deleted.
+        We read them through our own data warehouse account at Snowflake, also in the EU, and keep only
+        totals per test group. From version 2.6.0, players outside that share send nothing to Unity
+        Analytics. Versions 1.5.1 to 1.7.2 of the Game (2022 to 2023) send Unity Analytics’ standard usage
+        events from every player.</li>
+    <li><strong>When it isn’t shared</strong> — the ID isn’t made or sent in the European Economic Area,
+        the United Kingdom, or Switzerland, or when the Game can’t tell whether you are there,
+        and no gameplay statistics are sent there either. If you opt out of the sale or sharing of
+        your personal information under US state privacy laws, gameplay statistics stop at once, and the
+        ID isn’t sent from the next time the Game starts. In these cases you play the Game’s usual ad
+        settings (after an opt-out, from the next time the Game starts).</li>
+    <li><strong>Downloading the settings</strong> — the Game signs in to Unity’s services anonymously
+        to download them, in every country and without an account, through a separate anonymous Unity
+        session with its own random player ID, not linked to your game account.</li>
+    <li><strong>What it is used for</strong> — only to measure and choose ad settings. It is used for
+        nothing else.</li>
+  </ul>
+
   <h2>3. How we use information</h2>
   <ul>
     <li>To operate, maintain, and improve the Game and its performance.</li>
@@ -396,6 +450,8 @@
     <li>To let you play with other players in rooms, and to keep rooms and player names friendly (see
         Section 2(l)).</li>
     <li>To diagnose technical issues and crashes (see Section 2(i)).</li>
+    <li>To choose ad settings, such as the time between ads, by giving some players slightly different
+        settings and measuring the results (see Section 2(m)).</li>
     <li>To comply with legal obligations and enforce our terms.</li>
   </ul>
 
@@ -453,8 +509,8 @@
     </thead>
     <tbody>
       <tr>
-        <td>Unity Technologies (Unity LevelPlay / ironSource mediation, Unity Ads, Unity in-app purchasing, Unity Player Accounts, Unity Authentication, Unity Cloud Save, Unity Cloud Code, Unity Diagnostics, Unity Multiplayer Services)</td>
-        <td>Ad mediation, ad serving, purchase processing, optional sign-in and cloud backup, hosting our server code that checks backups and purchases (Sections 2(b), 2(d), and 2(h)), today’s date (Section 2(f)), crash reports (Section 2(i)), rooms and player names (Section 2(l))</td>
+        <td>Unity Technologies (Unity LevelPlay / ironSource mediation, Unity Ads, Unity in-app purchasing, Unity Player Accounts, Unity Authentication, Unity Cloud Save, Unity Cloud Code, Unity Diagnostics, Unity Multiplayer Services, Unity Remote Config, Unity Analytics)</td>
+        <td>Ad mediation, ad serving, purchase processing, optional sign-in and cloud backup, hosting our server code that checks backups and purchases (Sections 2(b), 2(d), and 2(h)), today’s date (Section 2(f)), crash reports (Section 2(i)), rooms and player names (Section 2(l)), ad settings and testing them, including gameplay statistics from some test players (Section 2(m))</td>
         <td>
           <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" rel="noopener" target="_blank">unity.com</a>,
           <a href="https://www.is.com/privacy-policy/" rel="noopener" target="_blank">is.com (ironSource)</a>
@@ -488,6 +544,11 @@
         <td>Game distribution, your Steam account, checking sign-in and backups, in-game purchases and refunds, ownership of the Game, achievements and stats (Section 2(k))</td>
         <td><a href="https://store.steampowered.com/privacy_agreement/" rel="noopener" target="_blank">store.steampowered.com/privacy_agreement</a></td>
       </tr>
+      <tr>
+        <td>Snowflake (data warehouse, EU)</td>
+        <td>Reading gameplay statistics from some test players, to measure ad settings (Section 2(m))</td>
+        <td><a href="https://www.snowflake.com/en/legal/privacy/privacy-policy/" rel="noopener" target="_blank">snowflake.com/en/legal/privacy</a></td>
+      </tr>
     </tbody>
   </table>
   <p>
@@ -507,7 +568,9 @@
   <p>
     We retain information only for as long as necessary for the purposes described in this policy or
     as required by law. Advertising and diagnostic data is retained by our third-party partners
-    according to their own retention policies. Information stored locally on your device remains until
+    according to their own retention policies; the raw gameplay statistics sent to Unity Analytics
+    (Section 2(m)) are kept for up to 13 months (or until they are deleted with your game account, see
+    Section 8), and totals calculated from them until they are deleted. Information stored locally on your device remains until
     you delete it or uninstall the Game.
   </p>
   <p>
@@ -597,6 +660,10 @@
     items bought with NoomiCoins, and your backed-up maps), the data our server code keeps with it for
     its checks (Sections 2(d), 2(h), and 2(k), including the Steam ID linked on Steam), the maps you’ve
     shared, your player name and block list (Section 2(l)), and the Game’s player record at Unity.
+    Gameplay statistics sent to Unity Analytics for an ad test (Section 2(m)) go too: deleting
+    in the Game asks Unity to delete those your device sent, and the device sends none after that; if
+    you email us, we ask Unity to delete those of every device that sent them with your Player ID. Unity deletes them within 7
+    days of the request.
     <strong>What is kept:</strong> the record of each NoomiCoins purchase our server code checked
     (Section 2(b)): the store, the product, the store’s order number, the dates, and the player ID,
     with no name, email address, or payment details. We keep it so the same order can’t be credited
