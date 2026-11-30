@@ -337,6 +337,46 @@
         (Section 2(g)), and crash reports (Section 2(i)) work the same way on Steam.</li>
   </ul>
 
+  <h3>l) Play Together (rooms) and your player name</h3>
+  <p>
+    Play Together lets up to eight players play in the same room, on phones and computers. Rooms are
+    private: there is no public list of rooms, and you join one only with its code, a link to it
+    (<code>noomiclone.dev/r/…</code>), or an invite from a Steam friend (which carries only the room’s
+    code). Rooms run on Unity Multiplayer Services (sessions and Relay), which pass the Game’s messages
+    between the players. Players in a room don’t connect to each other directly, so they don’t see each
+    other’s IP addresses; as with any internet service, Unity receives your device’s IP address.
+  </p>
+  <ul>
+    <li><strong>Your player name</strong> — If you sign in (Section 2(d)), you choose a player name before
+        you host or join a room: 3 to 16 letters, digits, or underscores. A word filter checks it on your
+        device, and our server code checks it again and makes sure no one else has it. It is stored with
+        your game account at Unity, in the public part of your Unity Cloud Save data (so other players’
+        games can show it), and on your device. You can change it once every 30 days. If you don’t sign
+        in, you join rooms as a guest, shown as “Guest” and a number, through a separate anonymous Unity
+        session.</li>
+    <li><strong>What the other players in the room receive</strong> — your player name (or guest number)
+        and player ID; how your Noomi moves (its position and the angles of its body, about 20 times a
+        second) and what it is holding on to; its outfit; which map you are on and which maps you can play;
+        whether you are away (paused, in the background, watching an ad, idle, or watching a replay) and
+        whom you are watching; and the Quick Chat phrases and emotes you send. Quick Chat has fixed phrases
+        only: you can’t type messages. While someone watches you, they also see which moves you are holding
+        and your total regrabs. If you host and pick one of your own maps, it is sent to the players in the
+        room, even if you haven’t shared it.</li>
+    <li><strong>What the host can do</strong> — The player who opens a room picks the map and the room’s
+        settings, decides whether guests may join, and can remove a player or lock the room.</li>
+    <li><strong>Hiding, blocking, and reporting</strong> — You can hide a player for the rest of a room
+        (on your device only), or block them so you aren’t put in a room together. If you are signed in,
+        our server code keeps your block list with your game account; a guest’s stays on the device. If you
+        are signed in, you can also report a player’s name: our server code keeps the report (your player
+        ID, the name you reported, and the time) for our review, and we may reset a name that breaks the
+        rules.</li>
+    <li><strong>Replays</strong> — A replay of a room keeps the other players’ movements, looks, and names
+        on your device, and a video you save from it can show them (with their names, unless you turn
+        names off). Saved videos stay on your device unless you share them.</li>
+    <li><strong>What we keep</strong> — Our server code keeps only your player name, your block list, and
+        name reports. The rooms themselves, and what is sent in them, are not stored by us.</li>
+  </ul>
+
   <h2>3. How we use information</h2>
   <ul>
     <li>To operate, maintain, and improve the Game and its performance.</li>
@@ -353,6 +393,8 @@
         purchases (see Sections 2(b), 2(d), 2(h), and 2(k)).</li>
     <li>On Steam, to link your Steam account to your game account, and to show your achievements and
         stats on Steam (see Section 2(k)).</li>
+    <li>To let you play with other players in rooms, and to keep rooms and player names friendly (see
+        Section 2(l)).</li>
     <li>To diagnose technical issues and crashes (see Section 2(i)).</li>
     <li>To comply with legal obligations and enforce our terms.</li>
   </ul>
@@ -394,7 +436,8 @@
         purchases, and, if you choose to sign in, back up your progress.</li>
     <li><strong>Legitimate interests</strong> — to operate, secure, and improve the Game, serve
         non-personalized ads, prevent fraud and cheating (including the purchase checks and app
-        checks in Sections 2(b), 2(h), and 2(k)), and find and fix crashes (Section 2(i)), balanced against your
+        checks in Sections 2(b), 2(h), and 2(k)), keep rooms and player names friendly (Section 2(l)), and
+        find and fix crashes (Section 2(i)), balanced against your
         rights.</li>
     <li><strong>Legal obligation</strong> — to comply with applicable law.</li>
   </ul>
@@ -410,8 +453,8 @@
     </thead>
     <tbody>
       <tr>
-        <td>Unity Technologies (Unity LevelPlay / ironSource mediation, Unity Ads, Unity in-app purchasing, Unity Player Accounts, Unity Authentication, Unity Cloud Save, Unity Cloud Code, Unity Diagnostics)</td>
-        <td>Ad mediation, ad serving, purchase processing, optional sign-in and cloud backup, hosting our server code that checks backups and purchases (Sections 2(b), 2(d), and 2(h)), today’s date (Section 2(f)), crash reports (Section 2(i))</td>
+        <td>Unity Technologies (Unity LevelPlay / ironSource mediation, Unity Ads, Unity in-app purchasing, Unity Player Accounts, Unity Authentication, Unity Cloud Save, Unity Cloud Code, Unity Diagnostics, Unity Multiplayer Services)</td>
+        <td>Ad mediation, ad serving, purchase processing, optional sign-in and cloud backup, hosting our server code that checks backups and purchases (Sections 2(b), 2(d), and 2(h)), today’s date (Section 2(f)), crash reports (Section 2(i)), rooms and player names (Section 2(l))</td>
         <td>
           <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" rel="noopener" target="_blank">unity.com</a>,
           <a href="https://www.is.com/privacy-policy/" rel="noopener" target="_blank">is.com (ironSource)</a>
@@ -476,6 +519,11 @@
   <p>
     A map you share stays public until you stop sharing it, delete it, or delete your progress in the
     Game (see Section 2(g)). Maps backed up to your account are kept with your cloud backup.
+  </p>
+  <p>
+    Your player name and block list (Section 2(l)) are kept with your game account and deleted with it.
+    After that, the name stays reserved for 90 days, not linked to you, so that no one else can take it
+    straight away. We keep a name report for as long as we need it to review the name.
   </p>
   <p>
     The log of corrections and failed app checks (Section 2(d)), and the other data our server code
@@ -548,7 +596,7 @@
     <strong>What is deleted:</strong> your cloud backup (regrabs, NoomiCoins, HQ replay credits,
     items bought with NoomiCoins, and your backed-up maps), the data our server code keeps with it for
     its checks (Sections 2(d), 2(h), and 2(k), including the Steam ID linked on Steam), the maps you’ve
-    shared, and the Game’s player record at Unity.
+    shared, your player name and block list (Section 2(l)), and the Game’s player record at Unity.
     <strong>What is kept:</strong> the record of each NoomiCoins purchase our server code checked
     (Section 2(b)): the store, the product, the store’s order number, the dates, and the player ID,
     with no name, email address, or payment details. We keep it so the same order can’t be credited
