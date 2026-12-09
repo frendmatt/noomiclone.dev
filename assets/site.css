@@ -85,6 +85,13 @@ p { margin: 0; }
 .badges a { display: block; line-height: 0; }
 .badges img { height: 44px; width: auto; }
 .badges.small img { height: 36px; }
+.badges a.steam { display: flex; flex-direction: column; justify-content: center; gap: 3px; height: 44px; box-sizing: border-box;
+  padding: 0 12px; background: #000; color: #fff; border: 1px solid #a6a6a6; border-radius: 7px; text-decoration: none; line-height: 1; }
+.badges a.steam small { font: 500 10px/1 var(--body); white-space: nowrap; }
+.badges a.steam img { height: 24px; width: auto; align-self: flex-start; }
+.badges.small a.steam { height: 36px; padding: 0 10px; gap: 2px; }
+.badges.small a.steam small { font-size: 9px; }
+.badges.small a.steam img { height: 19px; }
 
 /* ---------- stats ---------- */
 .stats { padding-block: 26px 10px; }
