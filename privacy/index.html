@@ -33,7 +33,7 @@
 <details class="lang"><summary aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 4 6 4 9.5s-1.4 6.7-4 9.5c-2.6-2.8-4-6-4-9.5s1.4-6.7 4-9.5z"/></svg><span>English</span></summary><ul><li><a href="../" lang="en" hreflang="en" data-set-lang="en" aria-current="true">English</a></li><li><a href="../ru/" lang="ru" hreflang="ru" data-set-lang="ru">Русский</a></li><li><a href="../uk/" lang="uk" hreflang="uk" data-set-lang="uk">Українська</a></li><li><a href="../es/" lang="es" hreflang="es" data-set-lang="es">Español</a></li><li><a href="../de/" lang="de" hreflang="de" data-set-lang="de">Deutsch</a></li><li><a href="../fr/" lang="fr" hreflang="fr" data-set-lang="fr">Français</a></li><li><a href="../it/" lang="it" hreflang="it" data-set-lang="it">Italiano</a></li><li><a href="../pl/" lang="pl" hreflang="pl" data-set-lang="pl">Polski</a></li><li><a href="../nl/" lang="nl" hreflang="nl" data-set-lang="nl">Nederlands</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR" data-set-lang="pt">Português</a></li><li><a href="../fi/" lang="fi" hreflang="fi" data-set-lang="fi">Suomi</a></li><li><a href="../sv/" lang="sv" hreflang="sv" data-set-lang="sv">Svenska</a></li><li><a href="../ro/" lang="ro" hreflang="ro" data-set-lang="ro">Română</a></li><li><a href="../cs/" lang="cs" hreflang="cs" data-set-lang="cs">Čeština</a></li><li><a href="../vi/" lang="vi" hreflang="vi" data-set-lang="vi">Tiếng Việt</a></li><li><a href="../tr/" lang="tr" hreflang="tr" data-set-lang="tr">Türkçe</a></li><li><a href="../id/" lang="id" hreflang="id" data-set-lang="id">Bahasa Indonesia</a></li></ul></details>
 </div>
 <div class="wrap pagehead policyhead"><h1>Privacy Policy for NoomiClone</h1><p class="meta"><strong>Effective date:</strong> June 5, 2026</p>
-  <p class="meta"><strong>Last updated:</strong> December 7, 2026</p></div>
+  <p class="meta"><strong>Last updated:</strong> December 10, 2026</p></div>
 </header>
 <main id="main">
 <section class="block"><div class="wrap"><article class="policy" lang="en">
@@ -347,12 +347,15 @@
 
   <h3>l) Play Together (rooms) and your player name</h3>
   <p>
-    Play Together lets up to eight players play in the same room, on phones and computers. Rooms are
-    private: there is no public list of rooms, and you join one only with its code, a link to it
+    Play Together lets up to eight players play in the same room, on phones and computers. A room is
+    private unless its host makes it public: you join a private room only with its code, a link to it
     (<code>noomiclone.dev/r/…</code>), or an invite from a Steam friend (which carries only the room’s
-    code). Rooms run on Unity Multiplayer Services (sessions and Relay), which pass the Game’s messages
-    between the players. Players in a room don’t connect to each other directly, so they don’t see each
-    other’s IP addresses; as with any internet service, Unity receives your device’s IP address.
+    code). A public room is shown on the room list in Play Together, and anyone playing the Game can
+    join it from there or with Quick Join, so the other players in a public room may be people you
+    don’t know. Rooms run on Unity Multiplayer Services (sessions and Relay), which pass the Game’s
+    messages between the players. Players in a room don’t connect to each other directly, so they don’t
+    see each other’s IP addresses, in public rooms as in private ones; as with any internet service,
+    Unity receives your device’s IP address.
   </p>
   <ul>
     <li><strong>Your player name</strong> — If you sign in (Section 2(d)), you choose a player name before
@@ -362,6 +365,14 @@
         games can show it), and on your device. You can change it once every 30 days. If you don’t sign
         in, you join rooms as a guest, shown as “Guest” and a number, through a separate anonymous Unity
         session.</li>
+    <li><strong>Who sees your player name</strong> — The other players in each room you are in see your
+        player name. In a public room that means anyone who joins it while you are there, including
+        people you don’t know. If you host a public room, the room list shows anyone playing the Game
+        your player name, the map, how many players are in the room, the room’s speed, gravity and
+        touching settings, and whether guests may join; their games also receive your player ID and the
+        region of Unity’s servers the room runs in (used only to list rooms far from them under a “Far
+        away” heading). A map of your own shows there by its name and share code only if you have shared
+        it (its name passed the word filter); otherwise the list says “Custom map”.</li>
     <li><strong>What the other players in the room receive</strong> — your player name (or guest number)
         and player ID; how your Noomi moves (its position and the angles of its body, about 20 times a
         second) and what it is holding on to; its outfit; which map you are on and which maps you can play;
@@ -371,18 +382,22 @@
         and your total regrabs. If you host and pick one of your own maps, it is sent to the players in the
         room, even if you haven’t shared it.</li>
     <li><strong>What the host can do</strong> — The player who opens a room picks the map and the room’s
-        settings, decides whether guests may join, and can remove a player or lock the room.</li>
+        settings, decides whether guests may join, makes the room public or private, and can remove a
+        player or lock the room. A locked or full room isn’t on the room list.</li>
     <li><strong>Hiding, blocking, and reporting</strong> — You can hide a player for the rest of a room
-        (on your device only), or block them so you aren’t put in a room together. If you are signed in,
-        our server code keeps your block list with your game account; a guest’s stays on the device. If you
-        are signed in, you can also report a player’s name: our server code keeps the report (your player
-        ID, the name you reported, and the time) for our review, and we may reset a name that breaks the
-        rules.</li>
+        (on your device only), or block them so you aren’t put in a room together: the room list and Quick
+        Join leave out rooms they are in. If you are signed in, our server code keeps your block list with
+        your game account; a guest’s stays on the device. If you are signed in, you can also report a
+        player’s name: our server code keeps the report (your player ID, the name you reported, and the
+        time) for our review, and we may reset a name that breaks the rules. When three different
+        signed-in players have reported the same name, the Game shows it as “Player” to everyone until we
+        have reviewed it; we then give the name back or reset it.</li>
     <li><strong>Replays</strong> — A replay of a room keeps the other players’ movements, looks, and names
         on your device, and a video you save from it can show them (with their names, unless you turn
         names off). Saved videos stay on your device unless you share them.</li>
     <li><strong>What we keep</strong> — Our server code keeps only your player name, your block list, and
-        name reports. The rooms themselves, and what is sent in them, are not stored by us.</li>
+        name reports. The rooms themselves, and what is sent in them, are not stored by us. While a public
+        room is open, Unity keeps what the room list shows about it; that ends when the room closes.</li>
   </ul>
 
   <h3>m) Testing ad settings</h3>
@@ -405,8 +420,8 @@
         a multiplayer room, how many players were in it, how long touching was on, how long your Noomi stood
         still, how long your friends were far away, paused or away, and how many of their moves reached your
         device late or not at all), how many ads you see, how often you leave the Game while an ad is about to start or just after one,
-        whether you open the Remove Ads offer without buying it, your test group, the day you installed the
-        Game, whether you own Remove Ads and
+        whether you open the Remove Ads offer without buying it, which Twisting Physics you play with (Old or
+        New, from version 2.6.1), your test group, the day you installed the Game, whether you own Remove Ads and
         whether you’re signed in, purchases you make or start in the Game (including cancelled or failed
         ones, with the store’s receipt), and details of your device (such as its model, operating system,
         language, screen, memory, battery level, and volume). With them, Unity also receives your device’s
@@ -419,7 +434,7 @@
         with the same random ID. Unity stores these statistics in the EU and keeps the raw statistics for
         up to 13 months; totals calculated from them stay in Unity’s dashboards until they are deleted.
         We read them through our own data warehouse account at Snowflake, also in the EU, and keep only
-        totals per test group. From version 2.6.0, players outside that share send nothing to Unity
+        totals per test group, and how many players play with each Twisting Physics. From version 2.6.0, players outside that share send nothing to Unity
         Analytics. Versions 1.5.1 to 1.7.2 of the Game (2022 to 2023) send Unity Analytics’ standard usage
         events from every player.</li>
     <li><strong>When it isn’t shared</strong> — the ID isn’t made or sent in the European Economic Area,
@@ -431,7 +446,8 @@
     <li><strong>Downloading the settings</strong> — the Game signs in to Unity’s services anonymously
         to download them, in every country and without an account, through a separate anonymous Unity
         session with its own random player ID, not linked to your game account.</li>
-    <li><strong>What it is used for</strong> — only to measure and choose ad settings. It is used for
+    <li><strong>What it is used for</strong> — only to measure and choose ad settings, and, from version
+        2.6.1, to count how many players play with each Twisting Physics (Old or New). It is used for
         nothing else.</li>
   </ul>
 
@@ -456,6 +472,8 @@
     <li>To diagnose technical issues and crashes (see Section 2(i)).</li>
     <li>To choose ad settings, such as the time between ads, by giving some players slightly different
         settings and measuring the results (see Section 2(m)).</li>
+    <li>To count how many players play with each Twisting Physics, Old or New, from the same gameplay
+        statistics (see Section 2(m)).</li>
     <li>To comply with legal obligations and enforce our terms.</li>
   </ul>
 
@@ -550,7 +568,7 @@
       </tr>
       <tr>
         <td>Snowflake (data warehouse, EU)</td>
-        <td>Reading gameplay statistics from some test players, to measure ad settings (Section 2(m))</td>
+        <td>Reading gameplay statistics from some test players, to measure ad settings and count Twisting Physics choices (Section 2(m))</td>
         <td><a href="https://www.snowflake.com/en/legal/privacy/privacy-policy/" rel="noopener" target="_blank">snowflake.com/en/legal/privacy</a></td>
       </tr>
     </tbody>
