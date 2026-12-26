@@ -33,7 +33,7 @@
 <details class="lang"><summary aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 4 6 4 9.5s-1.4 6.7-4 9.5c-2.6-2.8-4-6-4-9.5s1.4-6.7 4-9.5z"/></svg><span>English</span></summary><ul><li><a href="../" lang="en" hreflang="en" data-set-lang="en" aria-current="true">English</a></li><li><a href="../ru/" lang="ru" hreflang="ru" data-set-lang="ru">Русский</a></li><li><a href="../uk/" lang="uk" hreflang="uk" data-set-lang="uk">Українська</a></li><li><a href="../es/" lang="es" hreflang="es" data-set-lang="es">Español</a></li><li><a href="../de/" lang="de" hreflang="de" data-set-lang="de">Deutsch</a></li><li><a href="../fr/" lang="fr" hreflang="fr" data-set-lang="fr">Français</a></li><li><a href="../it/" lang="it" hreflang="it" data-set-lang="it">Italiano</a></li><li><a href="../pl/" lang="pl" hreflang="pl" data-set-lang="pl">Polski</a></li><li><a href="../nl/" lang="nl" hreflang="nl" data-set-lang="nl">Nederlands</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR" data-set-lang="pt">Português</a></li><li><a href="../fi/" lang="fi" hreflang="fi" data-set-lang="fi">Suomi</a></li><li><a href="../sv/" lang="sv" hreflang="sv" data-set-lang="sv">Svenska</a></li><li><a href="../ro/" lang="ro" hreflang="ro" data-set-lang="ro">Română</a></li><li><a href="../cs/" lang="cs" hreflang="cs" data-set-lang="cs">Čeština</a></li><li><a href="../vi/" lang="vi" hreflang="vi" data-set-lang="vi">Tiếng Việt</a></li><li><a href="../tr/" lang="tr" hreflang="tr" data-set-lang="tr">Türkçe</a></li><li><a href="../id/" lang="id" hreflang="id" data-set-lang="id">Bahasa Indonesia</a></li></ul></details>
 </div>
 <div class="wrap pagehead policyhead"><h1>Privacy Policy for NoomiClone</h1><p class="meta"><strong>Effective date:</strong> June 5, 2026</p>
-  <p class="meta"><strong>Last updated:</strong> December 10, 2026</p></div>
+  <p class="meta"><strong>Last updated:</strong> December 26, 2026</p></div>
 </header>
 <main id="main">
 <section class="block"><div class="wrap"><article class="policy" lang="en">
@@ -109,10 +109,9 @@
   <h3>c) Information stored on your device</h3>
   <p>
     Your settings and game progress are stored locally on your device (using the platform’s standard
-    on-device storage). Your settings stay on your device and are not transmitted to us, whether or not
-    you sign in. If you don’t sign in, your game progress also stays on your device and is not
-    transmitted to us. If you sign in, your progress is also backed up to Unity Cloud Save, as
-    described in Section 2(d).
+    on-device storage). If you don’t sign in, they stay on your device and are not transmitted to us,
+    apart from what Section 2(m) describes. If you sign in, your progress is also backed up to Unity
+    Cloud Save, and from version 2.7.0 so are most of your settings, as described in Section 2(d).
   </p>
 
   <h3>d) Optional sign-in and cloud backup</h3>
@@ -135,7 +134,15 @@
         you’ve downloaded (see Section 2(g)).
         Purchases from the App Store or Google Play, such as Remove Ads, are not backed up: the store
         restores them on your device.</li>
-    <li><strong>How your backup is checked</strong> — From version 2.4.4, your backup is written by
+    <li><strong>Your setup</strong> — From version 2.7.0, while you are signed in, the Game also saves
+        your setup to Unity Cloud Save under your player ID, so that it can come with you to another
+        device: your gameplay, camera, sky, and replay settings, your button layouts, your saved cameras, your
+        outfits, your favorite maps (for a custom map someone shared, its code), and, on a computer, your
+        keyboard and controller bindings. Phones and tablets share one set of settings, computers another,
+        and outfits and favorite maps are the same on all of them. The Game loads your setup when you sign
+        in, and asks you first if that would replace changes on that device that aren’t in your account.
+        We use your setup only for this.</li>
+    <li><strong>How your backup is checked</strong> — From version 2.4.4, the backup of your progress is written by
         our server code at Unity (Unity Cloud Code), not by your device. It checks each change against
         what can be earned in the Game, using the server’s clock (for example, how many NoomiCoins a day
         can come from challenges and ads), and corrects values that go over it. Your device then uses the
@@ -143,14 +150,18 @@
         and failed app checks (see Section 2(h)) are logged with your player ID, where only we can see
         them. We review them, and may correct or remove progress that was not earned in the Game or
         disable a game account used for cheating.</li>
-    <li><strong>What stays on your device</strong> — Your settings, equipped skins and outfits, button
-        layout, language, and daily challenge progress (today’s challenge and which days you’ve claimed)
-        are not backed up and stay on your device only. The masked email address (if Unity
+    <li><strong>What stays on your device</strong> — Your language, sound, vibration, graphics, and display
+        settings, and a few others about the device itself, your custom poses, the names you give your
+        layouts, cameras, and outfits, and daily challenge progress (today’s challenge and which days you’ve claimed)
+        are not backed up and stay on your device only. So does a copy of the setup that a sign-in replaced,
+        kept so that you can bring it back. Before version 2.7.0, all of your settings, your outfits, and your
+        button layouts stay on your device only. The masked email address (if Unity
         shared one) and the time of your last backup also stay on your device only. Your player ID is stored on your device too
         (Unity also has it, because your backup is stored under it).</li>
     <li><strong>Signing out</strong> — Signing out backs up your progress one last time and then
         removes it from your device. It stays in your cloud backup and comes back when you sign in
         again. If the backup can’t be made (for example, when you’re offline), you stay signed in.
+        Your settings, button layouts, and saved cameras stay on your device after you sign out.
         Purchases from the App Store or Google Play stay on your device.</li>
     <li><strong>Deleting your data</strong> — To delete your cloud backup or your Unity account, or to
         ask for a copy of your data, see Section 8.</li>
@@ -305,8 +316,8 @@
         services in Sections 4 and 6. It collects no advertising identifiers or ad data (Section 2(a)) and
         sends no sign-in reports (Section 2(j)).</li>
     <li><strong>Sign-in and Steam</strong> — Sign-in is optional and works as in Section 2(d), with the
-        same Unity account you use on your phone, so your NoomiCoins, items, maps, and progress are shared
-        between your phone and your computer. After you sign in, the Game links your Steam account to your
+        same Unity account you use on your phone, so your NoomiCoins, items, maps, and progress, and from
+        version 2.7.0 your outfits and favorite maps, are shared between your phone and your computer. After you sign in, the Game links your Steam account to your
         Unity account: Unity Authentication keeps your Steam ID (the number that identifies your Steam
         account) with your player ID, so the Game can later sign you back in through Steam without the
         browser. If you have never played on a phone, you can instead make your account through Steam,
@@ -457,8 +468,8 @@
     <li>To display advertising, including, where permitted, personalized advertising, and to measure
         its effectiveness.</li>
     <li>To process and validate in-app purchases and prevent fraud.</li>
-    <li>If you choose to sign in, to back up your progress so it is not lost if you reinstall the Game
-        or change devices.</li>
+    <li>If you choose to sign in, to back up your progress and your setup so they are not lost if you
+        reinstall the Game or change devices (see Section 2(d)).</li>
     <li>To keep daily challenge rewards fair, by checking today’s date (see Section 2(f)).</li>
     <li>To let you make, back up, share, and download custom maps, and to remove shared maps that
         break the sharing rules (see Section 2(g)).</li>
@@ -511,7 +522,7 @@
     <li><strong>Consent</strong> — for personalized advertising and use of advertising identifiers
         where consent is required. You may withdraw consent at any time.</li>
     <li><strong>Performance of a contract</strong> — to provide the Game, process your in-app
-        purchases, and, if you choose to sign in, back up your progress.</li>
+        purchases, and, if you choose to sign in, back up your progress and your setup.</li>
     <li><strong>Legitimate interests</strong> — to operate, secure, and improve the Game, serve
         non-personalized ads, prevent fraud and cheating (including the purchase checks and app
         checks in Sections 2(b), 2(h), and 2(k)), keep rooms and player names friendly (Section 2(l)), and
@@ -598,7 +609,7 @@
   <p>
     If you sign in, your cloud backup is kept until you delete it in the Game (Settings &gt; Account &gt;
     Delete my progress) or ask us to delete it (see Section 8). Signing out or uninstalling the Game does not delete it, because its purpose is
-    to keep your progress if you reinstall the Game or change devices. Your Unity account, and the information Unity collects for
+    to keep your progress and your setup if you reinstall the Game or change devices. Your Unity account, and the information Unity collects for
     sign-in and cloud backup (see Section 2(d)), are kept according to Unity’s privacy policy.
   </p>
   <p>
@@ -681,13 +692,14 @@
   </ol>
   <p>
     <strong>What is deleted:</strong> your cloud backup (regrabs, NoomiCoins, HQ replay credits,
-    items bought with NoomiCoins, and your backed-up maps), the data our server code keeps with it for
+    items bought with NoomiCoins, your setup, and your backed-up maps), the data our server code keeps with it for
     its checks (Sections 2(d), 2(h), and 2(k), including the Steam ID linked on Steam), the maps you’ve
     shared, your player name and block list (Section 2(l)), and the Game’s player record at Unity.
     Gameplay statistics sent to Unity Analytics for an ad test (Section 2(m)) go too: deleting
     in the Game asks Unity to delete those your device sent, and the device sends none after that; if
     you email us, we ask Unity to delete those of every device that sent them with your Player ID. Unity deletes them within 7
     days of the request.
+    Your settings, button layouts, and saved cameras stay on your own device.
     <strong>What is kept:</strong> the record of each NoomiCoins purchase our server code checked
     (Section 2(b)): the store, the product, the store’s order number, the dates, and the player ID,
     with no name, email address, or payment details. We keep it so the same order can’t be credited
