@@ -94,7 +94,8 @@
     the same order is not used twice, and later takes back the NoomiCoins from an order that was
     refunded. If you aren’t signed in, this check runs through a separate anonymous Unity session that
     is not linked to you (on a device that sends gameplay statistics for an ad test, Unity Analytics
-    receives its player ID with them; see Section 2(m)). We keep a record of each order checked this way: the store, the product,
+    receives its player ID with them; see Section 2(m)). On Steam, this check also stores your Steam ID with
+    that player ID, and our server’s log can show the two together (see Section 2(k)). We keep a record of each order checked this way: the store, the product,
     the store’s order number, the dates of the purchase and of any refund, and the player ID that
     sent it. It contains no payment details. The check also includes the app check described in
     Section 2(h).
@@ -231,7 +232,8 @@
     <li><strong>Getting a map by code</strong> — If you aren’t signed in, the Game reads the map
         through a separate anonymous Unity session, which has its own random player ID and is not linked
         to you, your progress, or an email address (on a device that sends gameplay statistics for an ad
-        test, Unity Analytics receives that player ID with them; see Section 2(m)). Maps you download are stored on your device.</li>
+        test, Unity Analytics receives that player ID with them; see Section 2(m)). On Steam, our server’s log can
+        show that player ID with your Steam ID (see Section 2(k)). Maps you download are stored on your device.</li>
     <li><strong>Keeping shared maps friendly</strong> — Before your first share, the Game shows the
         sharing rules and asks you to agree to them. It checks map names with a word filter on your
         device, and reads a list of removed map codes from Unity Cloud Save without sending anything
@@ -329,8 +331,24 @@
         Steam ID, the Steam ID of the account that owns this copy of the Game (different if you borrowed it
         through Steam Family Sharing), and whether the account is banned. The first time the check passes,
         our server code keeps your Steam ID with your cloud backup, so that only that Steam account can back
-        up to your game account. A check that fails is logged with the Steam IDs for our review, as
-        described in Section 2(d).</li>
+        up to your game account. Each check is logged with your player ID and the Steam IDs, and we
+        review those that fail, as described in Section 2(d).</li>
+    <li><strong>Checking your copy before you play online</strong> — Rooms (Section 2(l)) and shared maps
+        (Section 2(g)) cost us money to run, so from version 2.7.0 they are only for copies of the Game that
+        Steam has given a license: your own, or one you borrowed through Steam Family Sharing. Each time you
+        start the Game, before you first use either of them (and again later if the check doesn’t pass), the
+        Game sends our server code a one-time ticket from Steam, as above, whether or not you are signed in.
+        The ticket carries a short code made from your player ID, so that it can’t be used for another
+        player; Steam doesn’t get the player ID itself. Our server code asks Steam whether the ticket is
+        genuine and whether the account that owns this copy has a license for the Game. Steam’s answer also
+        includes details of the license, such as when it was acquired; we use only whether there is one. If
+        Steam says no, or the Game wasn’t started through Steam, you can’t use rooms, or get or share maps.
+        You can still play the rest of the Game, including maps you’ve already downloaded. The result is
+        written to our server’s log, where only we can see it, with your player ID (if you aren’t signed in,
+        the random one of a separate anonymous Unity session), your Steam ID, the Steam ID of the account
+        that owns this copy, and whether the account is banned (a ban doesn’t affect this check). If our
+        code can’t read Steam’s answer, the start of the answer is logged too. We don’t store the result
+        with your game account. Section 7 says how long the log is kept.</li>
     <li><strong>Buying NoomiCoins on Steam</strong> — Coin packs are bought through Steam, not through
         Apple or Google. Our server code asks Steam to start the order, sending your Steam ID, an order
         number, the pack, and its price. Steam shows you the payment window in the Steam overlay, takes the
@@ -353,7 +371,8 @@
         Game’s version, your operating system, computer model, graphics card, memory, and language, and how
         your last sign-in attempts went) leave your computer only if you paste them into an email to us.</li>
     <li><strong>The same as on phones</strong> — Checking today’s date (Section 2(f)), custom maps
-        (Section 2(g)), and crash reports (Section 2(i)) work the same way on Steam.</li>
+        (Section 2(g)), rooms (Section 2(l)), and crash reports (Section 2(i)) work the same way on Steam,
+        apart from the check of your copy above.</li>
   </ul>
 
   <h3>l) Play Together (rooms) and your player name</h3>
@@ -407,7 +426,7 @@
         on your device, and a video you save from it can show them (with their names, unless you turn
         names off). Saved videos stay on your device unless you share them.</li>
     <li><strong>What we keep</strong> — Our server code keeps only your player name, your block list, and
-        name reports. The rooms themselves, and what is sent in them, are not stored by us. While a public
+        name reports, and, on Steam, the log of the check of your copy (Section 2(k)). The rooms themselves, and what is sent in them, are not stored by us. While a public
         room is open, Unity keeps what the room list shows about it; that ends when the room closes.</li>
   </ul>
 
@@ -483,6 +502,8 @@
         purchases (see Sections 2(b), 2(d), 2(h), and 2(k)).</li>
     <li>On Steam, to link your Steam account to your game account, and to show your achievements and
         stats on Steam (see Section 2(k)).</li>
+    <li>On Steam, to keep rooms and shared maps, which cost us money to run, for genuine copies of the Game
+        (see Section 2(k)).</li>
     <li>To let you play with other players in rooms, and to keep rooms and player names friendly (see
         Section 2(l)).</li>
     <li>To diagnose technical issues and crashes (see Section 2(i)).</li>
@@ -531,7 +552,8 @@
         purchases, and, if you choose to sign in, back up your progress and your setup.</li>
     <li><strong>Legitimate interests</strong> — to operate, secure, and improve the Game, serve
         non-personalized ads, prevent fraud and cheating (including the purchase checks and app
-        checks in Sections 2(b), 2(h), and 2(k)), keep rooms and player names friendly (Section 2(l)), and
+        checks in Sections 2(b), 2(h), and 2(k)), keep rooms and shared maps on Steam for genuine copies of
+        the Game (Section 2(k)), keep rooms and player names friendly (Section 2(l)), and
         find and fix crashes (Section 2(i)), balanced against your
         rights.</li>
     <li><strong>Legal obligation</strong> — to comply with applicable law.</li>
@@ -549,7 +571,7 @@
     <tbody>
       <tr>
         <td>Unity Technologies (Unity LevelPlay / ironSource mediation, Unity Ads, Unity in-app purchasing, Unity Player Accounts, Unity Authentication, Unity Cloud Save, Unity Cloud Code, Unity Diagnostics, Unity Multiplayer Services, Unity Remote Config, Unity Analytics)</td>
-        <td>Ad mediation, ad serving, purchase processing, optional sign-in and cloud backup, hosting our server code that checks backups and purchases (Sections 2(b), 2(d), and 2(h)), today’s date (Section 2(f)), crash reports (Section 2(i)), rooms and player names (Section 2(l)), ad settings and testing them, including gameplay statistics from some test players (Section 2(m))</td>
+        <td>Ad mediation, ad serving, purchase processing, optional sign-in and cloud backup, hosting our server code that checks backups, purchases, and, on Steam, your copy of the Game (Sections 2(b), 2(d), 2(h), and 2(k)), and its log, today’s date (Section 2(f)), crash reports (Section 2(i)), rooms and player names (Section 2(l)), ad settings and testing them, including gameplay statistics from some test players (Section 2(m))</td>
         <td>
           <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" rel="noopener" target="_blank">unity.com</a>,
           <a href="https://www.is.com/privacy-policy/" rel="noopener" target="_blank">is.com (ironSource)</a>
@@ -580,7 +602,7 @@
       </tr>
       <tr>
         <td>Valve (Steam, Steamworks), on Windows and macOS</td>
-        <td>Game distribution, your Steam account, checking sign-in and backups, in-game purchases and refunds, ownership of the Game, achievements and stats (Section 2(k))</td>
+        <td>Game distribution, your Steam account, checking sign-in and backups, in-game purchases and refunds, ownership of the Game (also before you use rooms or shared maps), achievements and stats (Section 2(k))</td>
         <td><a href="https://store.steampowered.com/privacy_agreement/" rel="noopener" target="_blank">store.steampowered.com/privacy_agreement</a></td>
       </tr>
       <tr>
@@ -623,6 +645,10 @@
     Game (see Section 2(g)). Maps backed up to your account are kept with your cloud backup.
   </p>
   <p>
+    Our server’s log, which can show your player ID and, on Steam, your Steam ID (Section 2(k)), is kept by
+    Unity for seven days. We may copy lines from it to look into a problem, and delete them when we’re done.
+  </p>
+  <p>
     Your player name and block list (Section 2(l)) are kept with your game account and deleted with it.
     After that, the name stays reserved for 90 days, not linked to you, so that no one else can take it
     straight away. We keep a name report for as long as we need it to review the name.
@@ -630,10 +656,12 @@
   <p>
     The log of corrections and failed app checks (Section 2(d)), and the other data our server code
     keeps for its checks (App Attest keys, see Section 2(h), the Steam ID linked on Steam, see Section 2(k),
-    and counts of recent purchase checks), are
+    and counts of recent purchase and app checks), are
     kept with your cloud backup and deleted with it. To look for cheating, we also keep a copy of cloud
     backups and of that data on our own computer, where only we can see it; when a cloud backup is deleted,
-    its copy is deleted at our next check, within 30 days. The record of each NoomiCoins
+    its copy is deleted at our next check, within 30 days. If you aren’t signed in, what a
+    purchase check keeps (the App Attest key or your Steam ID) and a count of recent checks are kept under the
+    random player ID of the anonymous session instead. The record of each NoomiCoins
     purchase our server code checked (Section 2(b)) is kept for as long as we need it to stop the same
     order being used twice and to take back refunded purchases, including after you delete your game
     account.
@@ -710,7 +738,7 @@
     (Section 2(b)): the store, the product, the store’s order number, the dates, and the player ID,
     with no name, email address, or payment details. We keep it so the same order can’t be credited
     twice and refunds can be handled. The copy we keep to look for cheating (Section 7) is deleted at our
-    next check, within 30 days. We keep nothing else about your game account. Your Unity account is
+    next check, within 30 days. Our server’s log is deleted as described in Section 7. We keep nothing else about your game account. Your Unity account is
     kept by Unity until you delete it on Unity’s page. Purchase records are kept by Apple, Google, or
     Valve, your Steam account and its achievements by Valve, and advertising data by our advertising
     partners, under their own policies (see Section 6).
